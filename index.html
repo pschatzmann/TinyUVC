@@ -81,17 +81,60 @@ Introduction</h1>
 Features</h1>
 <ul>
 <li>Header only: <code>#include "TinyUVC.h"</code>.</li>
-<li>One generic TinyUSB implementation (Adafruit TinyUSB Library) for RP2040, RP2350, STM32, SAMD and nRF52; the ESP32 uses the TinyUSB of its core.</li>
-<li>UVC 1.1 with a bulk endpoint: MJPEG and/or uncompressed YUY2, several resolutions and frame rates. The host picks, your sketch is told.</li>
-<li>Frames in RGB565, RGB888, BGR888 or grayscale are converted to YUY2 while they are sent: no second frame buffer.</li>
-<li>PSRAM: frame buffers are taken from PSRAM where the board has it (ESP32, RP2350).</li>
-<li><a href="https://github.com/pschatzmann/TinyCamera">TinyCamera</a> integration: ESP32, ESP32-P4, RP2040 and STM32 camera sensors become webcams in a few lines.</li>
-<li><a href="https://github.com/pschatzmann/arduino-audio-tools">arduino-audio-tools</a> integration: video encoders, decoders and demuxers (e.g. <code>MJPEGEncoder</code>, <code>DemuxerAVI</code>) feed the webcam.</li>
-<li><a href="https://github.com/pschatzmann/TinyGPU">TinyGPU</a> integration: the webcam as TinyGPU display, so 2D graphics, text, sprites and 3D wireframes are sent as video (YUY2 or MJPEG).</li>
-<li>Desktop build with CMake: the device code runs against a simulated USB host that behaves like Linux' <code>uvcvideo</code> driver.</li>
+<li>MJPEG and/or uncompressed YUY2, several resolutions and frame rates. The host picks, your sketch is told.</li>
+<li>Frames in RGB565, RGB888, BGR888 or grayscale are converted to YUY2 while they are sent.</li>
+<li>Integrations: <a href="https://github.com/pschatzmann/TinyCamera">TinyCamera</a> (camera sensors), <a href="https://github.com/pschatzmann/arduino-audio-tools">arduino-audio-tools</a> (video encoders and demuxers) and <a href="https://github.com/pschatzmann/TinyGPU">TinyGPU</a> (graphics rendered as video).</li>
+<li>Desktop build with CMake and a simulated USB host.</li>
 </ul>
-<p>Verified on an ESP32-S3 and a Raspberry Pi Pico with Linux hosts; see <a href="https://github.com/pschatzmann/TinyUVC/wiki/Platforms">Supported platforms</a> for the board settings and the test status, and <a href="https://github.com/pschatzmann/TinyUVC/wiki/Limitations">Limitations</a> for what is not supported.</p>
+<p>See <a href="https://github.com/pschatzmann/TinyUVC/wiki/Platforms">Supported platforms</a> for board settings and test status, and <a href="https://github.com/pschatzmann/TinyUVC/wiki/Limitations">Limitations</a>.</p>
 <h1><a class="anchor" id="autotoc_md3"></a>
+Dependencies</h1>
+<ul>
+<li><b>Arduino IDE</b> (or <code>arduino-cli</code>) and the board core: <b>esp32</b> for ESP32-S2/S3/P4, <b>rp2040</b> (arduino-pico) for RP2040/RP2350, or <b>STM32duino</b> for STM32.</li>
+<li><b>Adafruit TinyUSB Library</b>: required for STM32; RP2040 and other non-ESP32 boards use it as their USB stack.</li>
+<li>Optional, only for the examples or integrations that use them:<ul>
+<li><a href="https://github.com/pschatzmann/TinyCamera">TinyCamera</a>: camera sensors.</li>
+<li><a href="https://github.com/pschatzmann/arduino-audio-tools">arduino-audio-tools</a> and FreeRTOS: video classes.</li>
+<li><a href="https://github.com/pschatzmann/TinyJPEG">TinyJPEG</a>: JPEG encoder on boards without one.</li>
+<li><a href="https://github.com/pschatzmann/TinyGPU">TinyGPU</a>: graphics rendered as video.</li>
+</ul>
+</li>
+<li><b>Desktop build:</b> CMake 3.16 or newer and a C++17 compiler.</li>
+</ul>
+<p>Each example lists its exact requirements in the comment at the top of its file.</p>
+<h1><a class="anchor" id="autotoc_md4"></a>
+Installation</h1>
+<p>Install the board core and the libraries you need, then clone or download TinyUVC into your Arduino <code>libraries</code> folder:</p>
+<div class="fragment"><div class="line">cd ~/Documents/Arduino/libraries</div>
+<div class="line">git clone https://github.com/pschatzmann/TinyUVC.git</div>
+</div><!-- fragment --><p>Add <code>#include "TinyUVC.h"</code> to your sketch. See the <a href="https://github.com/pschatzmann/TinyUVC/wiki/Usage">usage guide</a>.</p>
+<p>For the desktop build:</p>
+<div class="fragment"><div class="line">cmake -B build &amp;&amp; cmake --build build -j</div>
+</div><!-- fragment --><p>See <a href="https://github.com/pschatzmann/TinyUVC/wiki/Desktop">Desktop build and tests</a>.</p>
+<h1><a class="anchor" id="autotoc_md5"></a>
+Examples</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Example   </th><th class="markdownTableHeadNone">Hardware   </th><th class="markdownTableHeadNone">Main dependency    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">TestPatternWebcam   </td><td class="markdownTableBodyNone">Any supported board, no camera   </td><td class="markdownTableBodyNone">none    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ESP32CameraWebcam   </td><td class="markdownTableBodyNone">ESP32-S3 camera board   </td><td class="markdownTableBodyNone">TinyCamera    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">RP2040CameraWebcam   </td><td class="markdownTableBodyNone">RP2040/RP2350 with OV7670 or OV2640   </td><td class="markdownTableBodyNone">TinyCamera    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">STM32CameraWebcam   </td><td class="markdownTableBodyNone">WeAct STM32H750 with OV7725   </td><td class="markdownTableBodyNone">TinyCamera, Adafruit TinyUSB    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">TinyGPUWireframeWebcam   </td><td class="markdownTableBodyNone">ESP32-S3 or RP2040/RP2350   </td><td class="markdownTableBodyNone">TinyGPU, TinyJPEG    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">AudioToolsJpegWebcam   </td><td class="markdownTableBodyNone">ESP32-S3 or RP2040/RP2350   </td><td class="markdownTableBodyNone">arduino-audio-tools, TinyJPEG, FreeRTOS    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">AudioToolsAviWebcam   </td><td class="markdownTableBodyNone">ESP32-S3 or RP2040/RP2350 with SD card   </td><td class="markdownTableBodyNone">arduino-audio-tools, FreeRTOS    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">desktop/webcam_simulation   </td><td class="markdownTableBodyNone">Linux, macOS or Windows   </td><td class="markdownTableBodyNone">TinyCamera, CMake   </td></tr>
+</table>
+<p>Start with <b>TestPatternWebcam</b>: it needs no camera and shows whether the board and the host work together.</p>
+<h1><a class="anchor" id="autotoc_md6"></a>
 Documentation</h1>
 <ul>
 <li><a href="https://github.com/pschatzmann/TinyUVC/wiki/Usage">Usage</a>: plain frames, TinyCamera, arduino-audio-tools, and the examples</li>
@@ -99,18 +142,9 @@ Documentation</h1>
 <li><a href="https://github.com/pschatzmann/TinyUVC/wiki/Configuration">Configuration</a>: compile-time settings</li>
 <li><a href="https://github.com/pschatzmann/TinyUVC/wiki/Desktop">Desktop build and tests</a>: CMake, the simulated USB host, and what it checks</li>
 <li><a href="https://github.com/pschatzmann/TinyUVC/wiki/Limitations">Limitations</a>: what is not supported</li>
-<li><a href="https://pschatzmann.github.io/TinyUVC/namespaces.html">API reference</a> Doxygen Class Documentation</li>
-<li>[License](LICENSE): Apache 2.0; the <a href="https://github.com/pschatzmann/TinyUVC/wiki/License">License notes</a> cover TinyUSB and the GPLv3 integrations</li>
+<li><a href="https://pschatzmann.github.io/TinyUVC/namespaces.html">API reference</a>: Doxygen Class Documentation</li>
+<li>[License](LICENSE): Apache 2.0; the <a href="https://github.com/pschatzmann/TinyUVC/wiki/License">License notes</a> cover TinyUSB and the GPLv3 integrations </li>
 </ul>
-<h1><a class="anchor" id="autotoc_md4"></a>
-Installation in Arduino</h1>
-<p>You can download the library as zip and call include Library -&gt; zip library. Or you can git clone this project into the Arduino libraries folder e.g. with</p>
-<div class="fragment"><div class="line">cd  ~/Documents/Arduino/libraries</div>
-<div class="line">git clone https://github.com/pschatzmann/TinyUVC.git</div>
-</div><!-- fragment --><p>I recommend to use git because you can easily update to the latest version just by executing the <code>git pull</code> command in the project folder.</p>
-<p>Optional: <a href="https://github.com/pschatzmann/TinyCamera">TinyCamera</a>, <a href="https://github.com/pschatzmann/arduino-audio-tools">arduino-audio-tools</a>, <a href="https://github.com/pschatzmann/TinyGPU">TinyGPU</a> and <a href="https://github.com/pschatzmann/TinyJPEG">TinyJPEG</a>; for STM32 the <a href="https://github.com/adafruit/Adafruit_TinyUSB_Arduino">Adafruit TinyUSB Library</a>.</p>
-<p>Then add <code>#include "TinyUVC.h"</code> to your sketch. See the <a href="https://github.com/pschatzmann/TinyUVC/wiki/Usage">usage guide</a> and the <code>TestPatternWebcam</code> example.</p>
-<p>For desktop builds with CMake, see <a href="https://github.com/pschatzmann/TinyUVC/wiki/Desktop">Desktop build and tests</a>. </p>
 </div></div><!-- PageDoc -->
 </div><!-- contents -->
 <!-- start footer part -->

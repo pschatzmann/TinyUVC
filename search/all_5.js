@@ -19,5 +19,6 @@ var searchData=
   ['errorcode_5f_16',['errorCode_',['../classtinyuvc_1_1UVCDevice.html#a9eaa46afc94c18f4408184f91379d4b5',1,'tinyuvc::UVCDevice']]],
   ['errorframes_5f_17',['errorFrames_',['../classtinyuvc_1_1UVCHostSimulator.html#a26fe73abe5e8a6056e0917129a059db2',1,'tinyuvc::UVCHostSimulator']]],
   ['esp32camerawebcam_2eino_18',['ESP32CameraWebcam.ino',['../ESP32CameraWebcam_8ino.html',1,'']]],
-  ['esp32loaddescriptor_19',['esp32LoadDescriptor',['../namespacetinyuvc_1_1platform.html#ae94ad7ce7ae96e10bb906b0536ed3b26',1,'tinyuvc::platform']]]
+  ['esp32loaddescriptor_19',['esp32LoadDescriptor',['../namespacetinyuvc_1_1platform.html#ae94ad7ce7ae96e10bb906b0536ed3b26',1,'tinyuvc::platform']]],
+  ['examples_20',['Examples',['../index.html#autotoc_md5',1,'']]]
 ];
