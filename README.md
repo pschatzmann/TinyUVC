@@ -45,29 +45,23 @@ for board settings and test status, and
     video.
 - **Desktop build:** CMake 3.16 or newer and a C++17 compiler.
 
-Each example lists its exact requirements in the comment at the top of its
-file.
+Depending on the scenario, further libraries are required. Each example lists
+its exact requirements in the comment at the top of its file.
 
-## Installation
+## Installation in Arduino
 
-Install the board core and the libraries you need, then clone or download
-TinyUVC into your Arduino `libraries` folder:
+You can download the library as zip and call include Library -> zip library. Or you can git clone this project into the Arduino libraries folder e.g. with
 
 ```
-cd ~/Documents/Arduino/libraries
+cd  ~/Documents/Arduino/libraries
 git clone https://github.com/pschatzmann/TinyUVC.git
 ```
 
-Add `#include "TinyUVC.h"` to your sketch. See the
-[usage guide](https://github.com/pschatzmann/TinyUVC/wiki/Usage).
+I recommend to use git because you can easily update to the latest version just by executing the ```git pull``` command in the project folder.
 
-For the desktop build:
+Then add `#include "TinyUVC.h"` to your sketch. See the [usage guide](https://github.com/pschatzmann/TinyUVC/wiki/Usage).
 
-```
-cmake -B build && cmake --build build -j
-```
-
-See [Desktop build and tests](https://github.com/pschatzmann/TinyUVC/wiki/Desktop).
+For desktop builds with CMake, see [Desktop build and tests](https://github.com/pschatzmann/TinyUVC/wiki/Desktop).
 
 ## Examples
 
