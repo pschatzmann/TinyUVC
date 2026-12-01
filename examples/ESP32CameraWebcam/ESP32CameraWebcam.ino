@@ -4,6 +4,10 @@
  * JPEG frames (OV2640, OV3660, OV5640) are streamed as MJPEG in two
  * resolutions. Uses https://github.com/pschatzmann/TinyCamera.
  *
+ * Dependencies:
+ * - TinyCamera: https://github.com/pschatzmann/TinyCamera
+ * - The esp32-camera driver is part of the arduino-esp32 core (no install).
+ *
  * Board settings: Tools > USB Mode > "USB-OTG (TinyUSB)",
  * USB CDC On Boot > "Disabled", PSRAM > "OPI PSRAM" (if your board has it).
  * The sketch adds its own USB serial port next to the camera (logging, and

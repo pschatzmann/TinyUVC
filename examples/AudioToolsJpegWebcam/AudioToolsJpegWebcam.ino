@@ -5,14 +5,18 @@
  * and sent via UVCVideoOutput. Compressing frames lets bigger resolutions
  * and frame rates through full speed USB than uncompressed YUY2.
  *
- * Dependencies: https://github.com/pschatzmann/arduino-audio-tools and
- * https://github.com/pschatzmann/TinyJPEG
+ * Dependencies:
+ * - arduino-audio-tools: https://github.com/pschatzmann/arduino-audio-tools
+ * - TinyJPEG: https://github.com/pschatzmann/TinyJPEG
+ * - FreeRTOS, needed by the video classes of arduino-audio-tools: on RP2040
+ *   and RP2350 select Tools > Operating System > "FreeRTOS SMP"; on ESP32 it
+ *   is part of the core; on STM32 install the STM32FreeRTOS library.
  *
  * Board settings: see TestPatternWebcam.
  */
 #include "AudioTools.h"
 // the video classes of arduino-audio-tools need FreeRTOS: on RP2040 select
-// Tools > Operating System > FreeRTOS, on STM32 install STM32FreeRTOS
+// Tools > Operating System > "FreeRTOS SMP", on STM32 install STM32FreeRTOS
 #include "AudioTools/Concurrency/RTOS.h"
 #include "AudioTools/Video/CodecJPEG.h"
 #include "TinyUVC.h"  // first: lets Arduino find the library

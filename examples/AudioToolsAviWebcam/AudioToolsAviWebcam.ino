@@ -9,14 +9,20 @@
  * Create a matching file with e.g.
  *   ffmpeg -i input.mp4 -vf "scale=320:240,fps=15" -c:v mjpeg -q:v 5 -an video.avi
  *
- * Dependency: https://github.com/pschatzmann/arduino-audio-tools
+ * Dependencies:
+ * - arduino-audio-tools: https://github.com/pschatzmann/arduino-audio-tools
+ * - FreeRTOS, needed by the video classes of arduino-audio-tools: on RP2040
+ *   and RP2350 select Tools > Operating System > "FreeRTOS SMP"; on ESP32 it
+ *   is part of the core; on STM32 install the STM32FreeRTOS library.
+ * - SD_MMC (ESP32) or SD and SPI (other boards): part of the cores.
+ *
  * Board settings: see TestPatternWebcam. ESP32: the SD card is read with
  * SD_MMC in 1-bit mode (pins of the ESP32-S3-EYE and most ESP32-S3 camera
  * boards), other boards use SPI.
  */
 #include "AudioTools.h"
 // the video classes of arduino-audio-tools need FreeRTOS: on RP2040 select
-// Tools > Operating System > FreeRTOS, on STM32 install STM32FreeRTOS
+// Tools > Operating System > "FreeRTOS SMP", on STM32 install STM32FreeRTOS
 #include "AudioTools/Concurrency/RTOS.h"
 #include "AudioTools/AudioCodecs/ContainerAVI.h"
 #include "TinyUVC.h"  // first: lets Arduino find the library

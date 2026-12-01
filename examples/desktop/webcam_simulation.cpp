@@ -13,6 +13,12 @@
  * Options: --format mjpeg|yuy2, --size QQVGA|QVGA|VGA|<w>x<h> (one of
  * 160x120, 320x240, 640x480), --fps N, --frames N, --source pattern|webcam,
  * --hs (high speed, 512 byte packets), --out FILE
+ *
+ * Dependencies: CMake (3.16 or newer) and TinyCamera
+ * (https://github.com/pschatzmann/TinyCamera). The CMake build fetches
+ * TinyCamera, or uses a checkout next to TinyUVC (../TinyCamera), and builds
+ * this example only when the TinyCamera target exists.
+ * Build: cmake -B build && cmake --build build -j
  */
 #include <cstdio>
 #include <cstring>

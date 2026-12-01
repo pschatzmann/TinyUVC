@@ -5,8 +5,12 @@
  * RGB565 frames are converted to YUY2 while they are sent over the board's
  * USB OTG port (full speed).
  *
- * Needs the Adafruit TinyUSB Library. Board settings: Tools > USB support >
- * "None" (TinyUSB drives the USB port).
+ * Dependencies:
+ * - TinyCamera: https://github.com/pschatzmann/TinyCamera (preset
+ *   setPinsWeActStm32H750() in TinyCameraPins.h)
+ * - Adafruit TinyUSB Library (Library Manager)
+ *
+ * Board settings: Tools > USB support > "None" (TinyUSB drives the USB port).
  */
 #include "TinyCameraPins.h"
 #include "TinyUVC.h"  // first: lets Arduino find the library

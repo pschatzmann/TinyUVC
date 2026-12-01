@@ -16,6 +16,12 @@
  *   WireFrame3D (4) need 10 bytes per pixel; when the second frame buffer
  *   does not fit, frames are sent one after the other)
  *
+ * Dependencies:
+ * - TinyGPU: https://github.com/pschatzmann/TinyGPU
+ * - TinyJPEG: https://github.com/pschatzmann/TinyJPEG. The sketch includes
+ *   TinyJPEGEncoder.h on every board, so it must be installed for all of them
+ *   (on ESP32 the core's JPEG encoder is used, on RP2350 TinyJPEG).
+ *
  * Board settings: see TestPatternWebcam; ESP32-S3: PSRAM > "OPI PSRAM" (or
  * "QSPI PSRAM", depending on your board).
  */

@@ -6,6 +6,9 @@
  * the Camera app (Windows), Photo Booth / QuickTime (macOS), or
  * `ffplay /dev/video0` / guvcview (Linux).
  *
+ * Dependencies: none beyond the board core. STM32 needs the Adafruit TinyUSB
+ * Library. Nothing else is needed, so this is the first example to try.
+ *
  * Board settings:
  * - ESP32-S2/S3/P4: Tools > USB Mode > "USB-OTG (TinyUSB)",
  *   USB CDC On Boot > "Disabled". The sketch adds its own USB serial port

@@ -5,6 +5,10 @@
  * https://github.com/pschatzmann/TinyCamera). The sensor's RGB565 frames
  * are converted to YUY2 while they are sent.
  *
+ * Dependencies:
+ * - TinyCamera: https://github.com/pschatzmann/TinyCamera
+ * - PicoCamera (camera driver): bundled with the arduino-pico core (no install).
+ *
  * Board settings: Tools > USB Stack > "Adafruit TinyUSB".
  *
  * RP2040 camera modules have no standard pinout: set the pins below.
