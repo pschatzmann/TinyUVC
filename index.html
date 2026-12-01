@@ -101,16 +101,15 @@ Dependencies</h1>
 </li>
 <li><b>Desktop build:</b> CMake 3.16 or newer and a C++17 compiler.</li>
 </ul>
-<p>Each example lists its exact requirements in the comment at the top of its file.</p>
+<p>Depending on the scenario, further libraries are required. Each example lists its exact requirements in the comment at the top of its file.</p>
 <h1><a class="anchor" id="autotoc_md4"></a>
-Installation</h1>
-<p>Install the board core and the libraries you need, then clone or download TinyUVC into your Arduino <code>libraries</code> folder:</p>
-<div class="fragment"><div class="line">cd ~/Documents/Arduino/libraries</div>
+Installation in Arduino</h1>
+<p>You can download the library as zip and call include Library -&gt; zip library. Or you can git clone this project into the Arduino libraries folder e.g. with</p>
+<div class="fragment"><div class="line">cd  ~/Documents/Arduino/libraries</div>
 <div class="line">git clone https://github.com/pschatzmann/TinyUVC.git</div>
-</div><!-- fragment --><p>Add <code>#include "TinyUVC.h"</code> to your sketch. See the <a href="https://github.com/pschatzmann/TinyUVC/wiki/Usage">usage guide</a>.</p>
-<p>For the desktop build:</p>
-<div class="fragment"><div class="line">cmake -B build &amp;&amp; cmake --build build -j</div>
-</div><!-- fragment --><p>See <a href="https://github.com/pschatzmann/TinyUVC/wiki/Desktop">Desktop build and tests</a>.</p>
+</div><!-- fragment --><p>I recommend to use git because you can easily update to the latest version just by executing the <code>git pull</code> command in the project folder.</p>
+<p>Then add <code>#include "TinyUVC.h"</code> to your sketch. See the <a href="https://github.com/pschatzmann/TinyUVC/wiki/Usage">usage guide</a>.</p>
+<p>For desktop builds with CMake, see <a href="https://github.com/pschatzmann/TinyUVC/wiki/Desktop">Desktop build and tests</a>.</p>
 <h1><a class="anchor" id="autotoc_md5"></a>
 Examples</h1>
 <table class="markdownTable">
