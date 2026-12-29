@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['esp32camerawebcam_2eino_0',['ESP32CameraWebcam.ino',['../ESP32CameraWebcam_8ino.html',1,'']]]
+  ['blog_5ftinyuvc_2emd_0',['BLOG_TinyUVC.md',['../BLOG__TinyUVC_8md.html',1,'']]]
 ];

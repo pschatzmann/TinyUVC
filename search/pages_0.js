@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['tinyuvc_0',['TinyUVC',['../index.html',1,'']]]
+  ['a_20usb_20webcam_20–_20introducing_20tinyuvc_0',['Turn your Microcontroller into a USB Webcam – Introducing TinyUVC',['../md_docs_2BLOG__TinyUVC.html',1,'']]]
 ];
